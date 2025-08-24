@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            padding: 20px;
+        }
+        textarea {
+            resize: none;
+            border-radius: 20px;
+            font-size: 24px;
+            padding: 10px;
+        }
+        #btn {
+            padding: 10px 20px;
+            background-color: black;
+            color: white;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            height: fit-content;
+            align-self: center;
+        }
+        #btn:hover {
+            background-color: #333;
+        }
+        .myPara {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .aiPara {
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+        .section-title {
+            margin-top: 15px;
+            color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-center fs-1 mb-5">Business AI</h1>
+    <div class="d-flex flex-column justify-content-center align-items-center gap-5">
+        <div id="output" class="w-100" style="max-width: 800px;"></div>
+        <div id="input" class="d-flex gap-3 w-100" style="max-width: 800px;">
+            <textarea type="text" id="inp" placeholder="Ask me any business-related question..." rows="3" class="flex-grow-1"></textarea>
+            <button id="btn" class="btn btn-dark">Ask</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let conv = [];
+        const outputDiv = document.getElementById("output");
+        const input = document.getElementById('inp');
+        
+        // In a real application, you should call your own backend server
+        // which then calls the Google API with the key kept secure
+        document.getElementById('btn').addEventListener('click', async function() {
+            const question = input.value.trim();
+            if (!question) return;
+            
+            // Show loading state
+            const btn = document.getElementById('btn');
+            btn.disabled = true;
+            btn.textContent = 'Thinking...';
+            
+            try {
+                // Simulate API call - in a real app, you'd call your backend here
+                // which would then call the Google API with your secret key
+                const response = await simulateBusinessAIResponse(question);
+                
+                conv.push({
+                    myText: question,
+                    aiText: response
+                });
+                
+                displayData(conv);
+                input.value = '';
+            } catch (error) {
+                console.error("Error:", error);
+                outputDiv.innerHTML += `<p class="text-danger">Error: ${error.message}</p>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Ask';
+            }
+        });
+
+        // This is a simulation - replace with actual API call to your backend
+        async function simulateBusinessAIResponse(question) {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Simple response simulation
+            if (question.toLowerCase().includes('marketing')) {
+                return "**Marketing Strategy:**\n* **Digital Presence:** Establish a strong online presence through SEO and social media.\n* **Customer Segmentation:** Identify your target audience for focused campaigns.\n* **Content Marketing:** Create valuable content to attract and retain customers.";
+            } else if (question.toLowerCase().includes('startup')) {
+                return "**Startup Advice:**\n* **Validate Idea:** Ensure there's market demand before investing heavily.\n* **Lean Approach:** Start small and scale based on customer feedback.\n* **Funding:** Explore bootstrapping, angel investors, or venture capital depending on needs.";
+            } else if (question.toLowerCase().includes('finance')) {
+                return "**Financial Management:**\n* **Cash Flow:** Monitor cash flow closely as it's critical for survival.\n* **Budgeting:** Create detailed budgets and review them monthly.\n* **Diversification:** Don't rely on a single revenue stream.";
+            } else {
+                return "I specialize in business advice. Please ask me about marketing, startups, finance, or other business-related topics.";
+            }
+        }
+
+        function formatAIText(text) {
+            // Process bold text (**text**)
+            let formattedText = text.replace(
+                /\*\*(.*?)\*\*/g,
+                '<span class="highlight">$1</span>',
+            );
+
+            // Process bullet points (* **Title:** text)
+            formattedText = formattedText.replace(
+                /\* \*\*(.*?):\*\*/g,
+                '</ul><h3 class="section-title">$1</h3><ul>',
+            );
+
+            // Remove the first closing ul tag that was added
+            formattedText = formattedText.replace("</ul>", "");
+
+            // Add opening ul tag at the beginning of bullet points section
+            const bulletStart = formattedText.indexOf('<h3 class="section-title">');
+            if (bulletStart !== -1) {
+                formattedText =
+                    formattedText.substring(0, bulletStart) +
+                    "<ul>" +
+                    formattedText.substring(bulletStart);
+            }
+
+            // Add closing ul tag at the end
+            formattedText += "</ul>";
+
+            // Replace remaining single asterisks with list items
+            formattedText = formattedText.replace(/\* (?!\*\*)/g, "<li>");
+
+            // Add paragraph tags for the introductory text
+            const introEnd = formattedText.indexOf('<h3 class="section-title">');
+            if (introEnd !== -1) {
+                const intro = formattedText.substring(0, introEnd);
+                const rest = formattedText.substring(introEnd);
+                formattedText = `<p>${intro}</p>${rest}`;
+            } else {
+                formattedText = `<p>${formattedText}</p>`;
+            }
+
+            return formattedText;
+        }
+
+        function displayData(data) {
+            outputDiv.textContent = '';
+            data.forEach((ele) => {
+                const myPara = document.createElement('div');
+                myPara.textContent = ele.myText;
+                myPara.classList.add('myPara');
+                
+                const aiPara = document.createElement("div");
+                aiPara.innerHTML = formatAIText(ele.aiText);
+                aiPara.classList.add("aiPara");
+                
+                outputDiv.append(myPara, aiPara);
+            });
+            
+            // Scroll to bottom
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>

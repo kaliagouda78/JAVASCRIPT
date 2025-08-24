@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+    <style>
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: antiquewhite;
+           
+        }
+        #container{
+            height: 400px;
+            width: 300px;
+            background-color: white;
+            position: relative;
+        }
+#container img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+}
+#container i{
+   
+    font-size: 70px;
+   color: rgb(209, 18, 18);
+   position: absolute;
+   top: 30%;
+   left: 50%;
+   transform: translate(-50%,50%) scale(0);
+   opacity: 0;
+   transition: all 0.5s ease;
+}
+    </style>
+</head>
+<body>
+    <div id="container">
+<img src="/WhatsApp Image 2025-07-23 at 23.13.32_92201f4a.jpg" alt="" id="image">
+<i class="ri-heart-3-fill" id="icon"></i>
+    </div>
+    <script>
+        const img=document.getElementById('image');
+        const  iconL=document.getElementById('icon');
+        let kalia=document.getElementById('container');
+    kalia.addEventListener('dblclick',function(){
+      iconL.style.transform='translate(-50%,50%) scale(1)';
+iconL.style.opacity='0.8';
+setTimeout(function(){
+        iconL.style.opacity='0';
+    },1000)
+         setTimeout(function(){
+         iconL.style.transform='translate(-50%,50%) scale(0)';
+    },1000)
+    })
+ 
+    </script>
+</body>
+</html>

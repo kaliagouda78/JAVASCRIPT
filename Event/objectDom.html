@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Store</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+    .book {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+    }
+    .book img {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const books = [
+    { bookname: "JavaScript: The Good Parts", bookimageURL: "https://via.placeholder.com/150", bookPrice: 499 },
+    { bookname: "Eloquent JavaScript", bookimageURL: "https://via.placeholder.com/150", bookPrice: 599 },
+    { bookname: "You Don't Know JS", bookimageURL: "https://via.placeholder.com/150", bookPrice: 549 },
+    { bookname: "Clean Code", bookimageURL: "https://via.placeholder.com/150", bookPrice: 649 },
+    { bookname: "The Pragmatic Programmer", bookimageURL: "https://via.placeholder.com/150", bookPrice: 699 },
+    { bookname: "Design Patterns", bookimageURL: "https://via.placeholder.com/150", bookPrice: 799 },
+    { bookname: "Refactoring", bookimageURL: "https://via.placeholder.com/150", bookPrice: 599 },
+    { bookname: "Introduction to Algorithms", bookimageURL: "https://via.placeholder.com/150", bookPrice: 999 },
+    { bookname: "Cracking the Coding Interview", bookimageURL: "https://via.placeholder.com/150", bookPrice: 899 },
+    { bookname: "Head First Java", bookimageURL: "https://via.placeholder.com/150", bookPrice: 499 }
+  ];
+
+  books.forEach(book => {
+    const div = document.createElement('div');
+    div.className = 'book';
+    div.innerHTML = `
+      <h3>${book.bookname}</h3>
+      <img src="${book.bookimageURL}" alt="${book.bookname}">
+      <p>Price: ₹${book.bookPrice}</p>
+    `;
+    document.body.appendChild(div);
+  });
+</script>
+
+</body>
+</html>

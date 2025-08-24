@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+           
+      img{
+ transition: all 2s ease-in ;
+      }
+    </style>
+</head>
+<body>
+    <img src="WhatsApp Image 2025-07-25 at 09.54.27_4fc1469b.jpg" alt="" id="jonny" style="height: 200px;border-radius: 50%;">
+    <p id="para">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae, eos. Fugiat qui molestias atque obcaecati nobis et eveniet facilis, eaque quod quia animi iste fuga rem voluptatum sunt suscipit deleniti.</p>
+    <script>
+        document.getElementById('jonny').addEventListener('mouseover',()=>{
+            document.getElementById('jonny').src='/images.jpeg';
+        })
+        document.getElementById('jonny').addEventListener('mouseout',()=>{
+            document.getElementById('jonny').src='/WhatsApp Image 2025-07-25 at 09.54.27_4fc1469b.jpg';
+        });
+          document.getElementById('para').addEventListener('mouseover',()=>{
+            document.getElementById('para').style.color='red';
+            document.getElementById('para').style.fontSize='18px';
+             document.getElementById('para').style.transition='1s ease'
+        })
+       document.getElementById('para').addEventListener('mouseout',()=>{
+            document.getElementById('para').style.color='green';
+             document.getElementById('para').style.fontSize='14px';
+             document.getElementById('para').style.transition='1s ease'
+        })
+    </script>
+</body>
+</html>

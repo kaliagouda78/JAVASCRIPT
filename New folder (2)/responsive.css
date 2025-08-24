@@ -1,0 +1,167 @@
+/* ======================
+   BASE STYLES (All screens)
+   ====================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.8rem; }
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #0066ff;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Header - Works on all pages */
+header {
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: white;
+    z-index: 1000;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+/* Common section styles */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Grid layout - reusable */
+.grid {
+    display: grid;
+    gap: 30px;
+}
+
+/* Card component - reusable */
+.card {
+    background: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* ======================
+   TABLET STYLES (max-width: 992px)
+   ====================== */
+@media (max-width: 992px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+    
+    .container {
+        flex-direction: column;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    /* Header adjustments */
+    nav ul {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s ease;
+    }
+    
+    nav ul.active {
+        left: 0;
+    }
+    
+    nav ul li {
+        margin: 15px 0;
+    }
+    
+    .hamburger {
+        display: block;
+    }
+}
+
+/* ======================
+   MOBILE STYLES (max-width: 768px)
+   ====================== */
+@media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+    }
+    
+    .section {
+        padding: 50px 0;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+}
+
+/* ======================
+   SMALL MOBILE STYLES (max-width: 480px)
+   ====================== */
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+    
+    .section {
+        padding: 40px 0;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      let mixedArr = ['apple', 10, 'banana', 20, 'cherry', 30];
+
+// let charArr = mixedArr.filter(item => typeof item === 'string');
+// let digiArr = mixedArr.filter(item => typeof item === 'number');
+
+// console.log("Strings:", charArr); // ['apple', 'banana', 'cherry']
+// console.log("Numbers:", digiArr); // [10, 20, 30]
+let chArr=mixedArr.filter((ele)=>typeof ele==='string');
+console.log(chArr);
+let numberarr= mixedArr.filter((ele)=>typeof ele==='number');
+console.log(numberarr)
+let numberArr = [1,2,3,4,5,6,7,8,9]
+let result=numberArr.reduce((a,b)=>a+b);
+console.log(result)
+let namesArray = ["ravindra","rohit","aniket"];
+let Upper=namesArray.map((ele)=>(ele.toUpperCase)); 
+console.log(Upper);
+    </script>
+</body>wwwww
+</html>

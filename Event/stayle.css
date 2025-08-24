@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+#mainContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  width: 180px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.product-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1em;
+}
+.product-card p {
+  margin: 4px 0;
+}

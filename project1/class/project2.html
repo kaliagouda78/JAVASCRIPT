@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+
+        }
+
+        header {
+            border-radius: 10px;
+            box-shadow: 2px 3px 10px blue;
+            text-align: center;
+            padding: 10px;
+            font-size: larger;
+            font-family: fantasy;
+            background-image: linear-gradient(pink, rgb(167, 58, 58));
+            color: rgb(20, 19, 19);
+            text-shadow: 2px 2px white;
+        }
+
+        .conatiner {
+            height: 100vh;
+            width: 100%;
+            background-image: linear-gradient(45deg, black, rgb(38, 132, 219));
+
+        }
+
+        .mainbox {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+
+        }
+
+        input {
+            border: none;
+            color: black;
+            height: 35px;
+            width: 300px;
+            border-radius: 10px;
+            background-image: linear-gradient(45deg, blue, white);
+            padding: 15px;
+
+        }
+
+        placeholder {
+            color: black;
+        }
+
+        button {
+            height: 50px;
+            width: 50px;
+            border-radius:10px ;
+            padding: 10px;
+            margin-left: 250px;
+        }
+        .card{
+            display: flex;
+            gap:1rem ;
+        }
+        .movie{
+         box-shadow: 2px 3px 20px yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Movie Link Collector</header>
+    <div class="conatiner">
+        <div class="mainbox">
+            <input type="url" id="ur" placeholder="Enter Movie URL">
+            <input type="text" id="kk+-" placeholder="Enter movie name">
+            <button onclick="Add()">Add</button>
+            <div class="card" id="card"></div>
+        </div>
+    </div>
+    <script>
+        const urlInput = document.getElementById('ur');
+        const nameInput = document.getElementById('kk');
+        const cardContainer = document.getElementById('card');
+
+        function Add() {
+
+            const img = document.createElement('img');
+            img.src = urlInput.value;
+            img.alt = nameInput.value;
+            img.style.width = '200px';
+            img.style.display = 'block';
+            img.style.marginBottom = '10px';
+            img.style.borderRadius = '10px';
+            const name = document.createElement('h2');
+            name.textContent = nameInput.value;
+            name.style.fontFamily = 'cursive';
+            const card = document.createElement('div');
+            card.classList.add('movie')
+            card.style.border = '1px solid #ccc';
+            card.style.padding = '10px';
+            card.style.margin = '10px 0';
+            card.style.width = '220px';
+            card.style.textAlign = 'center';
+            card.style.boxShadow = '2px 3px 20px yellow'
+            card.style.borderRadius = '10px';
+            card.appendChild(img);
+            card.appendChild(name);
+            cardContainer.appendChild(card);
+            urlInput.value = '';
+            
+            nameInput.value = '';
+        }
+    </script>
+
+
+</body>
+
+</html>

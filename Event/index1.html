@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #btn{
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">catch me</button>
+      <form id="myForm">
+    <input type="text" id="na" placeholder="Enter user name" />
+    <input type="text" id="pwd" placeholder="Enter password" />
+    <button>submit</button>
+    </form>
+    <script>
+        // document.getElementById('btn').addEventListener('click',function(){
+        //     document.getElementById('btn').style.top=Math.round(Math.random()*100)+ "%";
+        //     document.getElementById('btn').style.left=Math.round(Math.random()*100)+ "%";
+        // })
+        document.getElementById("myForm").addEventListener("submit", function (e) {
+	e.preventDefault()
+	const na = document.getElementById("na")
+	const pwd = document.getElementById("pwd")
+	if (na.value.trim() == "") {
+		alert("username is empty")
+	}
+	if (pwd.value.trim() == "") {
+		alert("password is empty")
+	}
+})
+        </script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book List</title>
+  <style>
+    #main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .book-card {
+      border: 1px solid #000;
+      padding: 10px;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .book-card img {
+      width: 150px;
+      height: auto;
+    }
+
+    .input-area {
+      margin: 20px 0;
+    }
+
+    .input-area input, .input-area select, .input-area button {
+      margin: 5px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="input-area">
+    <input type="text" id="bookname" placeholder="Enter Book Name">
+    <input type="text" id="bookimageurl" placeholder="Enter Image URL">
+    <input type="text" id="bookprice" placeholder="Enter Book Price">
+    <input type="text" id="bookauthor" placeholder="Enter Author Name">
+
+    <select id="kalia" onchange="sortBooks()">
+      <option value="">Filter</option>
+      <option value="bookname">Book Name</option>
+      <option value="price">Price</option>
+      <option value="author">Author</option>
+    </select>
+
+    <button onclick="add()">Add</button>
+  </div>
+
+  <div id="main"></div>
+
+  <script>
+    const mainDiv = document.getElementById('main');
+
+    let arr = [
+      { name: "JavaScript: The Good Parts", url: "https://via.placeholder.com/150", price: "499", author: "Douglas Crockford" },
+      { name: "Eloquent JavaScript", url: "https://via.placeholder.com/150", price: "399", author: "Marijn Haverbeke" },
+      { name: "You Don’t Know JS", url: "https://via.placeholder.com/150", price: "599", author: "Kyle Simpson" },
+      { name: "Clean Code", url: "https://via.placeholder.com/150", price: "699", author: "Robert C. Martin" },
+      { name: "Java: A Beginner’s Guide", url: "https://via.placeholder.com/150", price: "499", author: "Herbert Schildt" },
+      { name: "Effective Java", url: "https://via.placeholder.com/150", price: "799", author: "Joshua Bloch" },
+      { name: "HTML and CSS", url: "https://via.placeholder.com/150", price: "350", author: "Jon Duckett" },
+      { name: "Python Crash Course", url: "https://via.placeholder.com/150", price: "550", author: "Eric Matthes" },
+      { name: "Automate the Boring Stuff", url: "https://via.placeholder.com/150", price: "450", author: "Al Sweigart" },
+      { name: "Cracking the Coding Interview", url: "https://via.placeholder.com/150", price: "999", author: "Gayle Laakmann McDowell" }
+    ];
+
+    renderBooks(); // Initial display
+
+    function add() {
+      const bookName = document.getElementById('bookname').value.trim();
+      const bookImageURL = document.getElementById('bookimageurl').value.trim();
+      const bookPrice = document.getElementById('bookprice').value.trim();
+      const authorName = document.getElementById('bookauthor').value.trim();
+
+      if (!bookName || !bookImageURL || !bookPrice || !authorName) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const newBook = {
+        name: bookName,
+        url: bookImageURL,
+        price: bookPrice,
+        author: authorName
+      };
+
+      arr.push(newBook);
+      renderBooks();
+    }
+
+    function renderBooks() {
+      mainDiv.innerHTML = '';
+      for (let item of arr) {
+        const container = document.createElement('div');
+        container.className = 'book-card';
+
+        const nameBook = document.createElement('h3');
+        nameBook.textContent = item.name;
+
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = "Book Image";
+
+        const priceBook = document.createElement('p');
+        priceBook.textContent = "Price: ₹" + item.price;
+
+        const authorPara = document.createElement('p');
+        authorPara.textContent = "Author: " + item.author;
+
+        container.append(nameBook, img, priceBook, authorPara);
+        mainDiv.appendChild(container);
+      }
+    }
+
+    function sortBooks() {
+      const filter = document.getElementById('kalia').value;
+
+      if (filter === 'bookname') {
+        arr.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (filter === 'price') {
+        arr.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+      } else if (filter === 'author') {
+        arr.sort((a, b) => a.author.localeCompare(b.author));
+      }
+
+      renderBooks();
+    }
+  </script>
+</body>
+</html>

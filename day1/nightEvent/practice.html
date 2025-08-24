@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filter and Display</title>
+</head>
+<body>
+
+  <h2>Filtered Products</h2>
+  <button onclick="showElectronics()">Show Electronics</button>
+  <button onclick="showCheap()">Price < ₹50</button>
+
+  <div id="output"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Wireless Headphones", category: "Electronics", price: 59.99 },
+      { id: 2, name: "Running Shoes", category: "Sportswear", price: 89.99 },
+      { id: 3, name: "Coffee Maker", category: "Home Appliances", price: 49.99 },
+      { id: 4, name: "Yoga Mat", category: "Sportswear", price: 19.99 },
+      { id: 5, name: "Smart Watch", category: "Electronics", price: 129.99 },
+      { id: 6, name: "Backpack", category: "Accessories", price: 39.99 }
+    ];
+
+    const output = document.getElementById("output");
+
+    function showElectronics() {
+      const filtered = products.filter(p => p.category === "Electronics");
+      displayProducts(filtered);
+    }
+
+    function showCheap() {
+      const filtered = products.filter(p => p.price < 50);
+      displayProducts(filtered);
+    }
+
+    function displayProducts(list) {
+      output.innerHTML = ""; // clear previous results
+      list.forEach(product => {
+        output.innerHTML += `
+          <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <strong>${product.name}</strong><br>
+            Category: ${product.category}<br>
+            Price: ₹${product.price}
+          </div>
+        `;
+      });
+
+      if (list.length === 0) {
+        output.innerHTML = "<p>No matching products found.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

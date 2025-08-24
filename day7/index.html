@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main"></div>
+    <p id="para"></p>
+    <button onclick="clickme()">click</button>
+    <script>
+        const text=document.getElementById('para').textContent='welcome to javasrcipt';
+       
+        const mainDiv=document.getElementById('main');
+        function clickme(){
+            const clc=document.createElement('p');
+            clc.innerHTML='cilcked';
+            mainDiv.appendChild(clc);
+ }
+    </script>
+</body>
+</html>

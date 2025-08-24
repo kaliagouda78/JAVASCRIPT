@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div class="main"></div>
+
+<button onclick="Image()">Img</button>
+
+<script>
+    const mainDiv = document.getElementsByClassName('main');
+
+    function Image() {
+        const img = document.createElement('img');
+        img.src = "/hand-show-plus-minus-signs-260nw-2292048365.webp"; // ✅ Direct image URL
+        img.alt = "Sample Image";
+        img.style.width = "200px"; // Optional styling
+        mainDiv[0].appendChild(img);
+    }
+</script>
+
+
+</body>
+</html>

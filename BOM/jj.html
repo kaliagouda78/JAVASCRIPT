@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Lovely Girlfriend</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fdf6f0 0%, #ffdde4 100%);
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .main-card {
+      width: 360px;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px #d8bec9;
+      padding: 2em 2.2em 2em 2.2em;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      color: #ee638b;
+      font-size: 2em;
+      margin-bottom: 1.5em;
+      font-weight: 600;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3em;
+      margin-bottom: 0.5em;
+    }
+    .custom-btn {
+      background: linear-gradient(90deg, #ff90ae 0%, #ee638b 100%);
+      color: #fff;
+      font-size: 1.18em;
+      padding: 0.85em 0;
+      border: none;
+      border-radius: 2em;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 2px 8px #fbc2d3aa;
+      transition: background 0.2s;
+      outline: none;
+    }
+    .custom-btn:hover {
+      background: linear-gradient(90deg, #ee638b 0%, #ff90ae 100%);
+    }
+    .content {
+      margin-top: 1.2em;
+      font-size: 1.14em;
+      color: #413c3c;
+      animation: fadein 0.7s;
+    }
+    .memories-list {
+      text-align: left;
+      margin: 0.8em 0;
+      color: #534c4b;
+    }
+    .back-btn {
+      position: absolute;
+      left: 1.3em;
+      top: 1.2em;
+      font-size: 1.02em;
+      color: #ee638b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      display: none;
+      z-index: 2;
+    }
+    .show {
+      display: inline;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="main-card" id="mainCard">
+    <button class="back-btn" id="backBtn">&larr; Back</button>
+    <div id="homePage">
+      <h1>Welcome, My Love!</h1>
+      <div class="buttons">
+        <button class="custom-btn" onclick="showLove()">Why I Love You</button>
+        <button class="custom-btn" onclick="showMemories()">Our Memories</button>
+      </div>
+    </div>
+    <div id="lovePage" class="content" style="display:none">
+      <div style="font-size:2.4em; margin-bottom:0.4em;">💖</div>
+      <p>
+        There are so many reasons I love you!<br>
+        Your smile makes my heart skip a beat. <br>
+        You always support me and make even normal days special.<br>
+        You’re kind, smart, and my best friend in the world.
+      </p>
+    </div>
+    <div id="memoriesPage" class="content" style="display:none">
+      <div style="font-size:2.1em; margin-bottom:0.4em;">📸</div>
+      <b>Some Beautiful Memories:</b>
+      <ul class="memories-list">
+        <li>Our first date at the cafe ☕</li>
+        <li>That fun beach day 🏖️</li>
+        <li>All those walks & talks 😊</li>
+        <li>Laughing till we cry 😂</li>
+        <li>Your amazing birthday surprise 🎂</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    const homePage = document.getElementById('homePage');
+    const lovePage = document.getElementById('lovePage');
+    const memoriesPage = document.getElementById('memoriesPage');
+    const backBtn = document.getElementById('backBtn');
+
+    function showLove() {
+      homePage.style.display = 'none';
+      lovePage.style.display = '';
+      memoriesPage.style.display = 'none';
+      backBtn.classList.add("show");
+    }
+    function showMemories() {
+      homePage.style.display = 'none';
+      lovePage.style.display = 'none';
+      memoriesPage.style.display = '';
+      backBtn.classList.add("show");
+    }
+    backBtn.onclick = function() {
+      homePage.style.display = '';
+      lovePage.style.display = 'none';
+      memoriesPage.style.display = 'none';
+      backBtn.classList.remove("show");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+function outer(){
+    let a = 10;
+    function inner(){
+        a++;
+        console.log("Inner value of a:", a);
+    }
+    return inner; // returning function, not result
+}
+
+const demo = outer(); // demo is now function inner
+demo(); // Output: Inner value of a: 11
+demo();
+demo();
+    </script>
+</body>
+</html>

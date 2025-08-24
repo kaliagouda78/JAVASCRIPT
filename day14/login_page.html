@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration & Login Modern UI</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(115deg, #a8edea 0%, #fed6e3 100%);
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .container {
+      width: 340px;
+      padding: 2.2rem 2rem 1.5rem 2rem;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.23);
+      border-radius: 20px;
+      transition: box-shadow 0.3s;
+      margin: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #444;
+      letter-spacing: 1px;
+      margin-bottom: 1.2em;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+      width: 90%;
+      padding: 0.9em 1em;
+      margin-bottom: 1.1em;
+      border: none;
+      border-radius: 12px;
+      background: #f7faff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      font-size: 1.07em;
+      transition: box-shadow 0.25s linear;
+      outline: none;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2px #8ae5ff;
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.95em 0;
+      background: linear-gradient(90deg, #ff9a9e 0%, #a1c4fd 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.08em;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px 0 rgba(80,100,120,0.10);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #a1c4fd 0%, #ff9a9e 100%);
+      box-shadow: 0 8px 24px 0 rgba(80,100,120,0.14);
+    }
+
+    .link {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      color: #5b27ac;
+      text-decoration: none;
+      font-size: 0.98em;
+      transition: color 0.2s;
+    }
+
+    .link:hover {
+      color: #e285a7;
+      text-decoration: underline;
+    }
+
+    .error, .success {
+      font-size: 15px;
+      padding: 2px 2px;
+      margin-bottom: 5px;
+      border-radius: 5px;
+    }
+
+    .error { color: #e14b4b; background: #ffecec; }
+    .success { color: #388e3c; background: #e7ffe8; }
+
+    @media (max-width: 480px) {
+      .container { width: 95vw; padding: 1.2rem 0.8rem 1rem 0.8rem; }
+      h2 { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Registration form -->
+  <div class="container" id="registration-box">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label for="regUsername">Username</label>
+      <input type="text" id="regUsername" required>
+      <label for="regEmail">Email</label>
+      <input type="email" id="regEmail" required>
+      <label for="regPassword">Password</label>
+      <input type="password" id="regPassword" placeholder="min 6 chars" required>
+      <button type="submit">Register</button>
+      <div class="error" id="regError"></div>
+      <div class="success" id="regSuccess"></div>
+    </form>
+    <a href="#" class="link" onclick="showLogin()">Already have an account? Login</a>
+  </div>
+
+  <!-- Login form -->
+  <div class="container" id="login-box" style="display:none;">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" required>
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required>
+      <button type="submit">Login</button>
+      <div class="error" id="loginError"></div>
+      <div class="success" id="loginSuccess"></div>
+    </form>
+    <a href="#" class="link" onclick="showRegistration()">Not registered? Register</a>
+  </div>
+
+  <script>
+    function showRegistration() {
+      document.getElementById('loginError').textContent = "";
+      document.getElementById('regError').textContent = "";
+      document.getElementById('regSuccess').textContent = "";
+      document.getElementById('loginSuccess').textContent = "";
+      document.getElementById('registration-box').style.display = 'block';
+      document.getElementById('login-box').style.display = 'none';
+    }
+
+    function showLogin() {
+      document.getElementById('loginError').textContent = "";
+      document.getElementById('regError').textContent = "";
+      document.getElementById('regSuccess').textContent = "";
+      document.getElementById('loginSuccess').textContent = "";
+      document.getElementById('registration-box').style.display = 'none';
+      document.getElementById('login-box').style.display = 'block';
+    }
+
+    document.getElementById('registerForm').onsubmit = function(e) {
+      e.preventDefault();
+      let username = document.getElementById('regUsername').value.trim();
+      let email = document.getElementById('regEmail').value.trim();
+      let password = document.getElementById('regPassword').value;
+      let errorDiv = document.getElementById('regError');
+      let successDiv = document.getElementById('regSuccess');
+      errorDiv.textContent = "";
+      successDiv.textContent = "";
+
+      if(username.length < 3) {
+        errorDiv.textContent = "Username must be at least 3 characters.";
+        return;
+      }
+      if(email === "" || !email.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)) {
+        errorDiv.textContent = "Please enter a valid email.";
+        return;
+      }
+      if(password.length < 6) {
+        errorDiv.textContent = "Password must be at least 6 characters.";
+        return;
+      }
+      localStorage.setItem('user', JSON.stringify({ username, email, password }));
+      successDiv.textContent = "Registration successful! Please login.";
+      setTimeout(()=>{showLogin()}, 1200);
+    };
+
+    document.getElementById('loginForm').onsubmit = function(e){
+      e.preventDefault();
+      let username = document.getElementById('loginUsername').value.trim();
+      let password = document.getElementById('loginPassword').value;
+      let errorDiv = document.getElementById('loginError');
+      let successDiv = document.getElementById('loginSuccess');
+      errorDiv.textContent = "";
+      successDiv.textContent = "";
+
+      let userData = localStorage.getItem('user');
+      if(!userData) {
+        errorDiv.textContent = "No user found. Please register first.";
+        return;
+      }
+      let user = JSON.parse(userData);
+      if(username !== user.username) {
+        errorDiv.textContent = "Incorrect username.";
+        return;
+      }
+      if(password !== user.password) {
+        errorDiv.innerHTML = "Incorrect password." +
+          '<br><a href="#" onclick="showRegistration()">Go to Registration page</a>';
+        return;
+      }
+      successDiv.textContent = "Login successful!";
+      // Add redirect or further steps after successful login if needed
+    };
+  </script>
+</body>
+</html>

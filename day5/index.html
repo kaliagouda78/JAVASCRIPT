@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let sum=(a,b)=>a+b;
+        let result = sum(5, 10);
+        console.log("The sum is: " + result);
+        function  calculate(a,b,op){
+            return op(a,b);
+        }
+        let Add=(a,b)=>a+b;
+        let Subtract=(a,b)=>a-b;
+        let Multiply=(a,b)=>a*b;
+        let Divide=(a,b)=>a/b;
+        console.log("Addition: " + calculate(10, 5, Add));
+        console.log("Subtraction: " + calculate(10, 5, Subtract));
+        console.log("Multiplication: " + calculate(10, 5, Multiply));
+        console.log("Division: " + calculate(10, 5, Divide));
+        
+            </script>
+</body>
+</html>

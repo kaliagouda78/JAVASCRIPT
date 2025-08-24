@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id ="main"></div>
+    <button onclick="bgclr()">changeback</button>
+    <script>
+        function bgclr(){
+            const mainDiv=document.getElementById('main');
+            const changeColor=document.createElement('div');
+            changeColor.style.backgroundColor='red';
+             changeColor.style.height='100vh';
+             changeColor.style.width='100vw';
+mainDiv.appendChild(changeColor);
+        }
+    </script>
+</body>
+</html>

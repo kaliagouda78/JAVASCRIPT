@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="container" style="height: 100vh;">
+    <button id="btn" >changcolor</button>
+  
+    <script>
+        const r=Math.round(Math.random()*255);
+        const g=Math.round(Math.random()*255);
+        const b=Math.round(Math.random()*255);
+        document.getElementById('btn').addEventListener('click',()=>{
+            document.getElementById('container').style.backgroundColor=`rgb(${r},${g},${b})`;
+        })
+    </script>
+</body>
+</html>

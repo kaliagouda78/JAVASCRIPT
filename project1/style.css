@@ -1,0 +1,118 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+ background-image: linear-gradient(to right, #c797c0, #bccbe4);
+    color: #fff;
+}
+.conta{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    background-image:linear-gradient(45deg,black,white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 2px 3px 20px rgba(20, 19, 19, 0.1);
+    gap: 20px;
+    height: 200px;
+    width: 300px;
+   
+}
+.Count{
+    font-size: 4rem;
+    color: #333;
+    font-style: italic;
+}
+.btn{
+    display: flex;
+    gap: 10px;
+}
+.btn button{
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn button:hover{
+    background-color: #4d7bc9;
+    color: #fff;
+}
+.btn button:active{
+    background-color: #3a5f9c;
+}
+.btn button:nth-child(1){
+    background-color: #4caf50;
+    color: white;
+}
+.btn button:nth-child(2){
+    background-color: #f44336;
+    color: white;
+}
+.btn button:nth-child(3){
+    background-color: #2196F3;
+    color: white;
+}
+.btn button:nth-child(1):hover{
+    background-color: #45a049;
+}
+.btn button:nth-child(2):hover{
+    background-color: #e53935;
+}
+.btn button:nth-child(3):hover{
+    background-color: #1e88e5;
+}
+.btn button:nth-child(1):active{
+    background-color: #388e3c;
+}
+.btn button:nth-child(2):active{
+    background-color: #d32f2f;
+}
+.btn button:nth-child(3):active{
+    background-color: #1565c0;
+}
+.btn button:focus{
+    outline: none;
+    box-shadow: 0 0 5px rgba(66, 165, 245, 0.5);
+}
+.btn button:disabled{
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.btn button:disabled:hover{
+    background-color: #ccc;
+}
+.btn button:disabled:active{
+    background-color: #ccc;
+}
+.btn button:disabled:focus{
+    box-shadow: none;
+}
+.btn button:disabled:focus-visible{
+    outline: none;
+}
+@media screen and (max-width: 600px) {
+    .conta {
+        width: 90%;
+        padding: 15px;
+    }
+    .Count {
+        font-size: 1.5rem;
+    }
+    .btn button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+}

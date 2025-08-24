@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div>
+        <input type="text" id="url" placeholder="Enter Product Link">
+        <input type="text" id="name" placeholder="Enter Product Name">
+        <select id="category">
+            <option value="grocery">Grocery</option>
+            <option value="clothes">clothes</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Books">Books</option>
+        </select>
+        <button onclick="addProduct()">Add</button>
+    </div>
+    <div id="main">
+
+    </div>
+    <script>
+        const url = document.getElementById('url');
+const name = document.getElementById('name');
+const category = document.getElementById('category');
+const mainDiv = document.getElementById('main');
+let products = [];
+function addProduct ()
+{
+    let obj = {
+        pname: name.value,
+        purl: url.value,
+        pcategory :category.value
+    }
+    products.push(obj);
+    displayProducts(products)
+}
+function displayProducts (arr)
+{
+    mainDiv.textContent=''
+    arr.forEach((ele,ind) =>
+    {
+        const pDiv = document.createElement('div');
+        const pImage = document.createElement("img");
+        pImage.src = ele.purl;
+        pImage.alt = ele.pname;
+        const pName = document.createElement("h2")
+        pName.textContent = ele.pname;
+        const pCategory = document.createElement("p")
+        pCategory.textContent = ele.pcategory;
+        pDiv.append(pImage, pName, pCategory);
+        mainDiv.appendChild(pDiv)
+    })
+}
+    </script>
+
+
+
+</body>
+</html>

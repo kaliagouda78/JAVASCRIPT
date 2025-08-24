@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let totalSpending = +prompt("How much shopping in the mall");
+        if (totalSpending > 1000) {
+            console.log(`Customer's total spending:$${totalSpending}. Loyalty Tier: Platinum.`);
+        }
+        else if (totalSpending > 500) {
+            console.log(`Customer's total spending: $${totalSpending}. Loyalty Tier: Gold.`);
+        }
+        else if (totalSpending > 100) {
+            console.log(`Customer's total spending: $${totalSpending}. Loyalty Tier: Silver.`);
+        }
+        else {
+            console.log(`Customer's total spending: $${totalSpending}. Loyalty Tier: broze.`);
+        }
+    </script>
+</body>
+
+</html>

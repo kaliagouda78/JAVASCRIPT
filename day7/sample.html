@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <button id="btn" onclick="clc()">click</button>
+     <div id="main"></div>
+    <script>
+     let arr=['red','black','green','blue','violet','pink','white','yellow','purple',''];
+      const mainDiv=document.getElementById('main');
+        function clc(){
+           // const  b=document.getElementById('btn').textContent='clicked';
+          
+          let a=Math.floor((Math.random())*arr.length);
+           mainDiv.style.backgroundColor=arr[a];
+           mainDiv.style.height="100vh";
+        }
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="User">
+    <input type="number" name="" id="age">
+    <input type="email" name="" id="email">
+    <button onclick="addUser()">Add User</button>
+    <script>
+       let arr = [];
+
+  function addUser() {
+    let userName = document.getElementById('User').value;
+    let userAge = document.getElementById('age').value;
+    let userEmail = document.getElementById('email').value;
+
+    let userData = {
+      name: userName,
+      age: userAge,
+      email: userEmail
+    };
+
+    arr.push(userData);
+
+    // Display updated user list
+    let userListDiv = document.getElementById('userList');
+    userListDiv.innerHTML = ""; // Clear previous content
+
+    for (let user of arr) {
+      let userDiv = document.createElement('div');
+      userDiv.textContent = `Name: ${user.name}, Age: ${user.age}, Email: ${user.email}`;
+      userListDiv.appendChild(userDiv);
+    }
+  }
+
+    </script>
+</body>
+</html>

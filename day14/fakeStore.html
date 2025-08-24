@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Search</title>
+  <style>
+    #main div {
+
+      padding: 10px;
+      margin: 10px;
+      display: inline-block;
+      width: 200px;
+      text-align: center;
+      border-radius: 20px;
+      transition: all 1s ease;
+  box-shadow: 2px 3px 10px gray;
+    }
+#main div:hover{
+    transform: translateY(-10px);
+        }
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="input">
+    <input type="text" id="inp" placeholder="Search by title or category" />
+    <button id="btn1"></button>
+    <button id="btn2"></button>
+    <button id="btn3"></button>
+    <button id="btn4"></button>
+  </div>
+  <div id="main"></div>
+
+  <script>
+    async function fetchData(url) {
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        displayData(data);
+      } catch (error) {
+        console.log("Error fetching data", error);
+        return [];
+      }
+    }
+
+    document.getElementById("btn").addEventListener("click", async function () {
+    //   const inputValue = document.getElementById("inp").value.toLowerCase();
+      const allProducts = await fetchData(`https://fakestoreapi.com/products`);
+      
+    //   const filtered = allProducts.filter(item =>
+    //     item.title.toLowerCase().includes(inputValue) ||
+    //     item.category.toLowerCase().includes(inputValue)
+    //   );
+
+      
+    });
+
+    function displayData(data) {
+      const mainDiv = document.getElementById("main");
+      mainDiv.innerHTML = "";
+
+      if (data.length === 0) {
+        mainDiv.textContent = "No results found.";
+        return;
+      }
+
+      data.forEach(item => {
+        const container = document.createElement("div");
+
+        const image = document.createElement("img");
+        image.src = item.image;
+
+        const title = document.createElement("h2");
+        title.textContent = item.title;
+
+        const cat = document.createElement("p");
+        cat.textContent = "Category: " + item.category;
+
+        container.append(image, title, cat);
+        mainDiv.appendChild(container);
+      });
+    }
+  </script>
+</body>
+</html>

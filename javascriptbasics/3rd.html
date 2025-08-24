@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    let preferredUnit = 'celsius';
+let c = prompt("Enter your preferred unit (celsius or fahrenheit):").toLowerCase();
+
+if (preferredUnit === c) {
+    let temp = +prompt("Enter the temperature in Fahrenheit:");
+    let cal = (temp - 32) * 5 / 9;
+    console.log(`Displaying temperature in Celsius: ${cal.toFixed(2)} °C`);
+} else {
+    let temp = +prompt("Enter the temperature in Celsius:");
+    let cal = (temp * 9 / 5) + 32;
+    console.log(`Displaying temperature in Fahrenheit: ${cal.toFixed(2)} °F`);
+}
+
+</script>
+</body>
+</html>

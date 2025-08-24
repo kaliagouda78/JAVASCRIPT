@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let vehicleSpeed = +prompt("speed");
+        if (vehicleSpeed < 30) {
+            console.log(` Vehicle speed: ${vehicleSpeed}km/h. Classification: Slow`);
+        }
+        else if (vehicleSpeed > 30 && vehicleSpeed < 60) {
+            console.log(` Vehicle speed: ${vehicleSpeed}km/h. Classification: normal `);
+        }
+        else if (vehicleSpeed > 60 && vehicleSpeed < 90) {
+            console.log(` Vehicle speed: ${vehicleSpeed}km/h. Classification: fast`);
+        }
+        else {
+            console.log(` Vehicle speed: ${vehicleSpeed}km/h. Classification:exsessive `);
+        }
+    </script>
+</body>
+
+</html>

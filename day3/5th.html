@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //       let reverseString = (name) => {
+        //   return name.split('').reverse().join('');
+        // };
+        // console.log(reverseString("kalia")); // Output: "ailak"
+
+        let caluclate = (a, b, op) => {
+            return op(a, b)
+        }
+        let add = (x, y) => x + y;
+        let AddR = caluclate(5, 7, add);
+        console.log(AddR);
+        let sub = (x, y) => x - y;
+        let SubR = caluclate(9,7, sub);
+        console.log(SubR);
+    </script>
+    <script>
+        //clouser
+        function outer(){
+            let a=12;
+            function inner(){
+              
+                console.log(a);
+                  a++;
+            }
+            return inner;
+        }
+        let x=outer();
+        x();
+        x();
+        x();
+    </script>
+</body>
+
+</html>

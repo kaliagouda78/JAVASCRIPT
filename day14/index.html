@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="progressContainer">
+        <div id="progressBar">
+            <p></p>
+        </div>
+    </div>
+    <div id="main"></div>
+    <script>
+        const progressContainerr = document.getElementById("progressContainer");
+        const progressB = document.getElementById('progressBar');
+        const mainDiv=document.getElementById('main');
+        let progress = 0;
+        const interval = setInterval(() => {
+              progressB.innerHTML="loading";
+            if (progress < 100) {
+                progress++;
+                progressB.style.width = progress + "%";
+                progressB.innerHTML = progress + "%";
+              
+
+            }
+
+            else {
+                progressContainerr.style.display ='none'
+                clearInterval(interval);
+                const para = document.createElement('p');
+                para.innerHTML = "welcome";
+                para.style.textAlign='center'
+                para.style.fontSize='45px';
+                para.style.fontFamily='cursive'
+                para.style.color='blue'
+                const container = document.createElement('div');
+                container.appendChild(para);
+                mainDiv.appendChild(container);
+
+            }
+        }, 100);
+        progressContainerr.style.width = "100%";
+        progressContainerr.style.height = "30px";
+        progressB.style.height = "100%";
+        progressB.style.backgroundColor = "green";
+        // progressB.style.width = "0%";
+        progressB.style.transition = "all 0.1s ease-in-out";
+        progressContainerr.style.backgroundColor = "lightgray";
+        // progressContainerr.style.border = "1px solid #000";
+        progressContainerr.style.borderRadius = "5px";
+        progressContainerr.style.overflow = "hidden";
+
+      
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    #main img {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="previous()"><i class="fa-solid fa-circle-arrow-left"></i></button>
+  <button onclick="next()"><i class="fa-solid fa-circle-arrow-right"></i></button>
+  <div id="main"></div>
+
+  <script>
+    const arr = ['./download.jpeg', './img2.avif', './img3.jpeg'];
+    let index = 0;
+    const mainDiv = document.getElementById('main');
+
+    function showImage() {
+      mainDiv.innerHTML = ''; // Clear existing image
+      const image = document.createElement('img');
+      image.src = arr[index];
+      image.style.height='100px'
+      image.style.width='100px'
+      mainDiv.appendChild(image);
+    }
+
+    function previous() {
+      index = (index - 1 + arr.length) % arr.length;
+      showImage();
+    }
+
+    function next() {
+      index = (index + 1) % arr.length;
+      showImage();
+    }
+
+    // Initialize with the first image
+    showImage();
+  </script>
+</body>
+</html>

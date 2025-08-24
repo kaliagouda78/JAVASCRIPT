@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+//     let arr=[5,4,3,2,1];
+//     sum=0;
+//     arr.forEach(function(el,i){
+//         if(el%2==0)
+//         sum+=el;
+//      })
+//  console.log(sum);
+// const arr = ["raj", "sekher", "bani", "prakash"];
+// const firstChars = [];
+
+// arr.forEach((name, index) => {
+//   firstChars.push(name.charAt(0));  // extract the 0th character
+// });
+
+// console.log(firstChars); 
+//  let arr1=[5,4,3,2,1];
+//  x=arr1.filter((ele,ind)=>{ return ele%2==0});
+//  console.log(0)
+ //it will return first condtion that satishfy all 
+ //redduce
+ //it will take the callback to find to prefom humiliative the operation
+ //Arrayname.reduce(function(pre,curr){}initiave value
+ const arr = ["raj", "sekher", "bani", "prakash"];
+ x=arr.reduce(function(pre,curr){
+    return pre+curr.length;
+ },0)
+ console.log(x)
+ //sorting
+ const mark=[[10,20,30],[4,4,95],[6,7,8],[98,85,90]]
+let xxx=mark.reduce(function(p,c){
+    return p+c.length+c
+},0)
+console.log(xxx)
+</script>
+</body>
+</html>

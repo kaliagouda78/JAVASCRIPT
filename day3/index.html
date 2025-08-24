@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let MoN = prompt("enter you member or not");
+        let am = prompt("enter the amount");
+        if ( MoN == 'mamber') {
+            
+            if (am >= 200) {
+                let dis = (am * 15) / 100;
+                let finalAm = am - dis;
+                console.log("User is a member.");
+                console.log(`Qualifies for a 15% member discount!`)
+                console.log(`Original Price: $${am}, Final Price: $${finalAm}`);
+            }
+            else if (am >= 100) {
+                let dis = (am * 10) / 100;
+                let finalAm = am - dis;
+                console.log("User is a member.");
+                console.log(`Qualifies for a 15% member discount!`)
+                console.log(`Original Price: $${am}, Final Price: $${finalAm}`);
+            }
+            else if (am < 100) {
+                console.log(`Original Price: $${am}`);
+                console.log("Member, but purchase total is too low for an extra discount.");
+            }
+        }
+        else {
+          if(am>=500){
+             let dis = (am * 10) / 100;
+                let finalAm = am - dis;
+                console.log("User is a member.");
+                console.log(`Qualifies for a 10% not member discount!`)
+                console.log(`Original Price: $${am}, Final Price: $${finalAm}`);
+          }  
+          else {
+              console.log(`Original Price: $${am}`);
+              console.log("User is not a member. No member discounts apply.");
+          }
+        }
+    </script>
+</body>
+
+</html>

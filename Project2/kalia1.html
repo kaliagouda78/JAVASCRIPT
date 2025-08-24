@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Simple AI Chatbot</title>
+<style>
+  body {
+    background: #343541;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+  }
+  .chat-container {
+    background: #444654;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    overflow: hidden;
+  }
+  .chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #343541;
+  }
+  .message {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .user {
+    align-items: flex-end;
+  }
+  .user .bubble {
+    background: #0a84ff;
+    color: #fff;
+    align-self: flex-end;
+  }
+  .bot .bubble {
+    background: #444654;
+    color: #fff;
+    align-self: flex-start;
+  }
+  .bubble {
+    padding: 10px 16px;
+    border-radius: 16px;
+    max-width: 80%;
+    font-size: 1rem;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  #chat-form {
+    display: flex;
+    border-top: 1px solid #222;
+    background: #444654;
+  }
+  #user-input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: #343541;
+    color: #fff;
+  }
+  button {
+    background: #0a84ff;
+    color: #fff;
+    border: none;
+    padding: 0 24px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  button:hover {
+    background: #005ecb;
+  }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div id="chat-box" class="chat-box"></div>
+    <form id="chat-form" autocomplete="off">
+      <input type="text" id="user-input" placeholder="Type your message..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+    const chatForm = document.getElementById('chat-form');
+    const userInput = document.getElementById('user-input');
+
+    // Simple keyword-based "AI" responses
+    const responses = {
+      hello: "Hello! How can I assist you today?",
+      hi: "Hi there! What do you want to chat about?",
+      help: "I can chat with you! Ask me anything.",
+      name: "I'm a simple chatbot created in JavaScript!",
+      weather: "I'm not sure about the weather, but I hope it's nice where you are!",
+      bye: "Goodbye! Have a great day!",
+    };
+
+    function getResponse(message) {
+      const msg = message.toLowerCase();
+      for (const key in responses) {
+        if (msg.includes(key)) {
+          return responses[key];
+        }
+      }
+      return "Sorry, I don't understand that yet. Try asking something else!";
+    }
+
+    function addMessage(sender, text) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${sender}`;
+      msgDiv.innerHTML = `<div class="bubble">${text}</div>`;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return msgDiv;
+    }
+
+    chatForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const userText = userInput.value.trim();
+      if (!userText) return;
+
+      addMessage('user', userText);
+      userInput.value = '';
+
+      setTimeout(() => {
+        const botReply = getResponse(userText);
+        addMessage('bot', botReply);
+      }, 500); // Simulate thinking delay
+    });
+  </script>
+</body>
+</html>

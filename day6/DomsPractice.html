@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    
+    <input type="text" id="inputUrl">;
+    <input type="text" id="name">;
+    <button onclick="clickme()">Add me</button>
+    <div id="main"></div>
+    <script>
+        // const mainDiv=document.getElementById('main');
+        // function clickme(){
+        //     const print=document.createElement('p');
+        //     print.textContent='hello world';
+        //     mainDiv.appendChild(print);
+        // }    
+        //    const mainDiv=document.getElementById('main');
+        //  function clickme(){
+        //      const print=document.createElement('img');
+        //     print.src='https://thumbs.dreamstime.com/b/beautiful-rain-forest-ang-ka-nature-trail-doi-inthanon-national-park-thailand-36703721.jpg';
+        //     print.style.height='200px';
+        //      print.style.width='200px';
+        //     mainDiv.appendChild(print);
+        // } 
+        const mainDiv = document.getElementById('main');
+        const Url = document.getElementById('inputUrl');
+        const movieName = document.getElementById('name');
+        function clickme() {
+            const print = document.createElement('img');
+            print.src = Url.value;
+            print.style.width = '100px';
+            print.style.height = '100px';
+            const movie = document.createElement('p');
+            movie.textContent = movieName.value;
+            const container = document.createElement('div');
+            container.append(print, movie);
+            mainDiv.appendChild(container);
+
+        }
+    </script>
+</body>
+
+</html>

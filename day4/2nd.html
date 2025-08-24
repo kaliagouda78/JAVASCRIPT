@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let attemptsLeft = 3
+		let isLoggedIn = false; 
+        correctPassword = "secret123";
+         let attempt=1;
+         let enteredPassword;
+        while(attemptsLeft>0){
+            
+            enteredPassword=prompt( `enter the pasword :`);
+           console.log( `Attempt: ${attempt} enter the pasword :(${attemptsLeft}attempts left)`);
+            if( correctPassword===enteredPassword){
+                console.log("Login successful!");break;
+            }
+            else{
+                 console.log("Incorrect password. Please try again.");
+            }
+            attemptsLeft--;
+            attempt=attempt+1;
+           
+        } 
+        if( correctPassword!=enteredPassword){
+        console.log("Incorrect password. No attempts left. Account locked.")
+        
+        }
+    </script>
+</body>
+</html>

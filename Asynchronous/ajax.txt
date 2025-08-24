@@ -1,0 +1,7 @@
+AJAX:asynchronous javasript allows the web page  to load;
+timer:timer are provided by browser it self:there are two time by default
+1:setTimeout
+2:setInterval
+1:setTimeout(cllaback,timer);set atrribute 
+api=api act as bridge front end and back-end 
+front_end also clint backend server

@@ -1,0 +1,26 @@
+Event :Events are user action,  user will any action  such as clicking a button,scolling to page,typing something in the keyword,submitted form in etc,all of these considered as event eventually trigger some function;
+event can be declare such as 1:event handeler:event handeler trigger function based on the event given in html.the always start with 'on' like onclick onchange,oninput
+ii.Events listener:Events listener trigger function based on event given in js.they usde mathod such as 'addEventListner' and removEeventListener .using this we can call mulltiple function for a single event propagation all possible:
+element.addEventListner('evenName',callback function)
+there are deferent type of events classified based on source of events such as:
+1:mouse events
+2:keyboard events
+3:form events
+4:window events
+1:mouse events:these event are trigger by user mouse actions
+exemple:click,dblclick,mouseover,mouseout,mouseup,mousedown...etc,
+//html
+<h1 id="heading">hello world!</h1>
+//js
+document.getElementBy('heading').addEventListner('mouseover',function())
+2:keyboard events:this event are activated by user keyboardaction such as pressing a button in kewboard
+eg:keydown,keyup
+  3:form events :keyboard events:this event are activated by user keyboardaction such as input the data ,submitted the data;
+  eg:input,select,change,submit etc;
+  the value enetr input wii be inside evenObject.target.value
+  <form id="myform">
+  <input ze the page etec,
+      these input are used user based on user general action suchas scroll,load the website,abort an opration,resize the page etc;
+         
+         event propagation:evens  in javascript autoamtically prorpagrated tthrough of events.it uses button up approch,it starrts from current and run toward top level element with similar evennt;
+      

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="Product Name" id="praductNa">
+    <input type="number" placeholder="Product Price" id="praductPr">
+    <select name="" id="praductCat">
+        <option value="">Product Category</option>
+        <option value="">Product Name</option>
+        <option value="">Product Price</option>
+        <div id="main"></div>
+    </select>
+    <button onclick="addd()">add</button>
+    <script>
+        const mainDiv=document.getElementById('main');
+       let arr=[];
+        function addd(){
+            const productName=document.getElementById('praductNa').value;
+            const productPrice=document.getElementById('praductPr').value;
+            const catagory=document.getElementById('praductCat').value;
+           let  obj={
+                name:productName,
+                price:productPrice,
+                cat:catagory
+            }
+            arr.push(obj);
+          }
+       arr.forEach((ele)=>
+    mainDiv.appendChild(arr));
+    </script>
+</body>
+</html>

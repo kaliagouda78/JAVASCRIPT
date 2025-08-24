@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function mul(a, b) {
+            return a * b;
+        }
+        let x = mul(5, 10);
+        let y = mul(8, 10);
+        console.log(x);
+        console.log(y);
+        function aria(r) {
+
+            return (Math.PI * r * r)
+        }
+        let c = aria(2);
+        console.log(c.toFixed(2));
+        let sub = function (a, b) { console.log(a - b) };
+        sub(5, 2);
+        let sub1 = (a, b) => console.log(a - b);
+        sub1(5, 2);
+        function sub3(a, b) {
+            console.log(a - b);
+        }
+        sub1(5, 2);
+        let cube = function (x, y, z) { console.log(x * y * z) };
+        cube(2, 4, 5);
+        let cub1 = (x, y, z) => console.log(x * y * z);
+        cub1(2, 4, 5);
+       /*  function fun(){
+            let str='prasad';
+            let f=str.charAt(0);
+let r= f.toUpperCase+str.slice(1);
+         return  r
+          }
+         let v=fun()
+         console.log(x);
+         */
+        let covert=function val(val){
+            return val.charAt(0).toUpperCase + val.slice(1);
+        }
+        let str=val('kalia');
+
+    </script> 
+</body>
+
+</html>

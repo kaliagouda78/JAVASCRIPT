@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+           
+        }
+        .kk{
+            height: 70px;
+            width: 70px;
+            border-radius: 50%;
+         box-shadow: 2px 3px 10px black;
+         margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    
+<p id="red" class="kk"></p>
+<p id="yellow" class="kk"></p>
+<p id="green" class="kk"></p>
+
+
+
+<script>
+  const r = document.getElementById('red');
+  const y = document.getElementById('yellow');
+  const g = document.getElementById('green');
+
+  setInterval(() => {
+    // Turn RED on
+    r.style.backgroundColor = 'red';
+    y.style.backgroundColor = 'transparent';
+    g.style.backgroundColor = 'transparent';
+
+    // Turn YELLOW after 2 seconds
+    setTimeout(() => {
+      r.style.backgroundColor = 'transparent';
+      y.style.backgroundColor = 'yellow';
+    }, 2000);
+
+    // Turn GREEN after 4 seconds
+    setTimeout(() => {
+      y.style.backgroundColor = 'transparent';
+      g.style.backgroundColor = 'green';
+    }, 4000);
+  }, 6000); // Full cycle duration
+</script>
+</body>
+</html>

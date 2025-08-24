@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+
+        const promiseOne = new Promise(function (resolve, reject) {
+            setTimeout(() => {
+                console.log("async task is completed");
+                resolve();
+            }, 1000)
+        })
+        promiseOne.then(function () {
+            console.log("Promise Consumed");
+
+        })
+        const promiseThree = new Promise(function (resolve, reject) {
+            setTimeout(function () {
+                resolve({
+                    userName: "KaliaGouda",
+                    email: "goudakalia874@gmail.com"
+                })
+            }, 1000)
+
+
+        })
+        promiseThree.then(function (user) {
+            console.log(user);
+        })
+        const promiseFour = new Promise(function (resolve, reject) {
+            setTimeout(function () {
+                let err = false;
+                if (!err) {
+                    resolve({
+                        userName: "KaliaGouda",
+                        email: "goudakalia874@gmail.com"
+                    })
+                }
+                else {
+                    reject('something want wrong')
+                }
+            }, 1000)
+           
+        })
+         promiseFour.then(function (user) {
+                return user.userName
+            }).then((userName) => {
+                console.log(userName);
+
+            })
+                .catch((err) => {
+                    console.log(err);
+
+                }).finally(()=>console.log("The program Will resolveed or rejected")
+                )
+
+    </script>
+</body>
+
+</html>

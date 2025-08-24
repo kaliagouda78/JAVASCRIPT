@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main"></div>
+    <button onclick="img()">img</button>
+    <script>
+        const mainDiv=document.getElementById('main');
+        function img(){
+            const image=document.createElement('img');
+            image.src='/hand-show-plus-minus-signs-260nw-2292048365.webp';
+            image.style.height='200px';
+            image.style.height='200px';
+            const para=document.createElement('h2');
+            para.textContent='good mornimg';
+            mainDiv.appendChild(image);
+             mainDiv.appendChild(para);
+
+        }
+    </script>
+</body>
+</html>

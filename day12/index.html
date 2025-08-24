@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Key Press Display</title>
+</head>
+<body>
+  <p id="para" style="font-size: 200px;"></p>
+  <script>
+    document.addEventListener('keydown', function(e) {
+    //   if (e.key === "a") {
+    //     document.getElementById('para').textContent = "hello world";
+    //   }
+    document.addEventListener('keydown',(e)=>{
+        document.getElementById('para').textContent=e.key;
+    })
+    });
+  </script>
+</body>
+</html>

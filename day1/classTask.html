@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: aquamarine;
+        }
+         .container{
+            display: flex;
+            flex-direction: column;
+            height: 200px;
+            width: 200px;
+           background-color: white;
+           margin: auto;
+           padding: 20px;
+           gap: 1rem;
+        } 
+        #btn{
+            position: absolute;
+            transition: all 3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+     <input type="email" name="" id="email">
+    <input type="password" id="pass">
+   <p> <input type="checkbox" name="" id="kalia">i agree </p>
+      <p><button onclick="clickme()" id="btn">sumbit</button></p>
+    </div>
+    <script>
+      document.getElementById("btn").addEventListener("mouseover", function () {
+      document.getElementById("btn").style.top = Math.round(Math.random() * 100) + "%"
+      document.getElementById("btn").style.left = Math.round(Math.random() * 100) + "%"
+    })
+document.getElementById('kalia').addEventListener('click',function(){
+    document.getElementById("btn").style.position='static' ;
+   
+})
+function clickme(){
+const email=document.getElementById('email')
+const password=document.getElementById('pass')
+alert(`email is ${email.value}`)
+alert(`password is ${password.value}`)
+}
+    
+    </script>
+
+</body>
+</html>

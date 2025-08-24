@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height:100vh ;
+           width: 100vw;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           flex-direction: column;
+           background-image: linear-gradient(45deg,black,white);
+        }
+        .container{
+            
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: aliceblue;
+            padding: 20px;
+             border-radius: 20px;
+        }
+        button{
+            border: none;
+            box-shadow: 2px 3px 10px black ;
+        }
+        .btn{
+            display: flex;
+            justify-content: space-around;
+           height:20px;
+           padeding: 10px;
+           width: 100%;
+
+        }
+input {
+    border-radius: 20px;
+    border: none;
+    padding: 20px;
+
+}
+.
+
+    </style>
+</head>
+<body>
+    <div class="container">
+<input type="number" placeholder=" Enter the first number"name="" id="fv">
+<input type="number" placeholder=" Enter the Second number"name="" id="sv">
+<div class="btn">
+<button onclick="add()">+</button>
+<button onclick="sub( )">-</button>
+<button onclick="mul()">*</button>
+<button onclick="div()">/</button>
+</div>
+ <p id="output">output</p>
+</div>
+<script>
+    const First = document.getElementById('fv');
+    const second=document.getElementById('sv');
+    function add(){
+        let res=+First.value + +second.value;
+        document.getElementById('output').textContent=res;
+
+    }
+     function sub(){
+        let res=+First.value - +second.value;
+        document.getElementById('output').textContent=res;
+
+    }
+     function mul(){
+        let res=+First.value * +second.value;
+        document.getElementById('output').textContent=res;
+
+    }
+     function div(){
+        let res=+First.value / +second.value;
+        document.getElementById('output').textContent=res;
+
+    }
+</script>
+</body>
+</html>

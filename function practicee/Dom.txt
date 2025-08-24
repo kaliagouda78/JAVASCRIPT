@@ -1,0 +1,22 @@
+DOM(Document object model):The complete Html css code will save in the object is called as "document and this object is presentin the browser ,so manipulate documant object will manipulate browserpresent code;
+For ,this first we need to silent html element in js and then manipulatete.
+Dom selection;
+We cen select html element in js using following methods
+i:document.getElementsBytagname('tagname);
+        this methods is used to get element Form documant based on the tag name  but it return array of element.
+
+ii:documant.getElementsByclassname('calssname)
+            this methods is used to get element from document besed on Calss  namee but it return and array or element.
+iii.documant.getElementsByIdname('id name');
+      this methoid is used to get element from  documant based on id name but it return  single element.
+iv:documant.querySelector('query')
+         this methods is ueed to select an element from document based on the query but it select only  first element that matches query
+
+v:documant.querySelectorAll('query')
+         this methods is ueed to select an element from document based on the query but it select  All element that matches query
+   DOM manipulation:text content it is used to manipulate/select the text inside the element       
+   b:it used to manipulate the html inside the element
+   c.Style:it used to select /manipulate  the styling of element(css of element)
+   d:classlist: it is used to access  to classes of the element and used to add ,remove toggle of class 
+   e.value: it is used access manipulate/select the value of input 
+   f.properties:we can use properties such as src,href,height,etc.. , manipulate/access the element.

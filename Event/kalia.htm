@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="url" id="kalia">
+    <input type="text" placeholder="name" id="para">
+    <button onclick="cickme()">click me</button>
+
+    <div id="main"></div>
+    <script>
+        const  image=document.getElementById('kalia');
+        const   name=document.getElementById('para')
+        const  mainDiv=document.getElementById('main');
+        function  cickme(){
+            const img=document.createElement('img');
+            img.src=image.value;
+            img.style.height='200px';
+             img.style.width='200px';
+             const para=document.createElement('p');
+             para.textContent=name.value;
+            const container=document.createElement('div');
+            container.appendChild(img);
+            container.appendChild(para)
+            mainDiv.appendChild(container)
+            
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyoti - Welcome</title>
+    <style>
+        #main-image {
+            width: 100%;
+            height: 50vh;
+            object-fit: contain;
+            padding-left:4vh;
+            margin-left: 60vw;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Jyoti</h1>
+             <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="gallary.html">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span><a href="index.html">Home</a></span>
+ 
+  
+                    <span> <a href="about.html">About</a></span>
+                    <span><a href="contact.html">Contact</a></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Jyoti's World</h1>
+                <p>A beautiful soul with a heart full of love and dreams</p>
+                <a href="index.html" class="btn">Know More</a>
+            </div>
+            <div class="hero-image">
+                <!-- Replace with your sister's image -->
+                <img src="Smile.jpg" alt="Jyoti" id="main-image">
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <!-- Replace these with your sister's images -->
+                <div class="gallery-item">
+                    <img src="stylr.jpg" alt="Jyoti 1" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="fam3.jpg" alt="Jyoti 2" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="nature3.jpg" alt="Jyoti 3" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="friendgroup2.jpg" alt="Jyoti 4" class="gallery-img">
+                </div>
+                <div class="gallery-item">
+                    <img src="stylr2.jpg" alt="Jyoti 5" class="gallery-img">
+            </div>
+                <div class="gallery-item">
+                    <img src="bro.jpg" alt="Jyoti 6" class="gallery-img">
+                </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Jyoti. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

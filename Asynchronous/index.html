@@ -1,0 +1,35 @@
+
+Announcement: '<!DOCTYPE html> <html lang="en"> <head>…'
+Prasad Lankalapalli
+Created 12:1712:17
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main"></div>
+    <script >
+        const mainDiv = document.getElementById('main');
+function getData ()
+{
+    fetch(`https://dummyjson.com/quotes/random`)
+        .then( (res)=>res.json() )
+        .then((data)=>displayData(data))
+        .catch((err)=>console.log(err))
+}
+setInterval(()=>getData(),10000)
+function displayData (data)
+{
+    mainDiv.textContent = '';
+    const quotation = document.createElement('h2');
+    quotation.textContent = data.quote;
+    const author = document.createElement('p');
+    author.textContent = data.author;
+    mainDiv.append(quotation,author)
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //         let namesArray = ["ravindra","rohit","aniket"];
+        //         let upper=namesArray.map((ele)=>ele.toUpperCase());
+        //         console.log(upper)
+        //        let  mixedArr = ['apple', 10, 'banana', 20, 'cherry', 30];
+        //        let result1=mixedArr.filter((ele)=>typeof ele=='string')
+        //         let result2=mixedArr.filter((ele)=>typeof ele=='number')
+        //         console.log(result1)
+        //         console.log(result2)
+
+        //         let numberArray = [2,3,4,5,6,7,8,10,12,13];
+        //         let even=numberArray.filter((ele)=>ele%2==0);
+        //         let od=numberArray.filter((ele)=>ele%2!==0);
+        //         console.log(even)
+        // console.log(od);
+        // let numberArr = [1,2,3,4,5,6,7,8,9]
+        // let sum=numberArr.reduce((a,b)=>a+b);
+        // const av=sum/numberArr.length;
+        // console.log(sum);
+        // console.log(av);
+        // let password = prompt("Enter Password");
+        // let minLength = 8;
+
+        // console.log(checkPasswordStrength(password, minLength));
+
+        // function checkPasswordStrength(password, minLength) {
+        //     let hasDigit = false;
+
+        //     if (password.length < minLength) {
+        //         return false;
+        //     }
+
+        //     for (let i = 0; i < password.length; i++) {
+        //         if (password[i] >= "0" && password[i] <= "9") {
+        //             hasDigit = true;
+        //         } 
+        //     }
+
+        //     return hasDigit;
+        // }
+        // The String Contains Vowel & consonants
+
+let input = prompt("Enter a String");
+
+analyzeWordForVowelConsonant(input);
+
+function analyzeWordForVowelConsonant(word) {
+  let hasVowel = false;
+  let hasConsonant = false;
+  for (let i = 0; i < word.length; i++) {
+    let char = word[i].toLowerCase();
+
+    if (char >= "a" && char <= "z") {
+      if (
+        char === "a" ||
+        char === "e" ||
+        char === "i" ||
+        char === "o" ||
+        char === "u"
+      ) {
+        hasVowel = true;
+      } else {
+        hasConsonant = true;
+      }
+    }
+
+    if (hasVowel && hasConsonant) {
+      break;
+    }
+  }
+
+  if (hasVowel && hasConsonant) {
+    console.log(" The string contains vowels and consonants");
+  } else if (hasVowel) {
+    console.log("The string contains only vowels");
+  } else if (hasConsonant) {
+    console.log("The string contains only consonants");
+  } else {
+    console.log("error");
+  }
+}
+    </script>
+</body>
+
+</html>

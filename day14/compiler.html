@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini HTML/CSS/JS Runner</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #eee;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      margin-bottom: 10px;
+      background: #333;
+      color: #eee;
+      border: none;
+      padding: 10px;
+      resize: vertical;
+    }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: 1px solid #444;
+      background: white;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0a84ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Mini HTML/CSS/JS Runner</h2>
+
+  <label>HTML:</label>
+  <textarea id="htmlCode"><h1>Hello World</h1><p>This is a demo</p></textarea>
+
+  <label>CSS:</label>
+  <textarea id="cssCode">h1 { color: teal; } p { font-style: italic; }</textarea>
+
+  <label>JavaScript:</label>
+  <textarea id="jsCode">console.log('Hello from JS');</textarea>
+
+  <button onclick="runCode()">Run</button>
+
+  <h3>Result:</h3>
+  <iframe id="result"></iframe>
+
+  <script>
+    function runCode() {
+      const html = document.getElementById('htmlCode').value;
+      const css = document.getElementById('cssCode').value;
+      const js = document.getElementById('jsCode').value;
+
+      const frame = document.getElementById('result');
+      const documentContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>${css}</style>
+        </head>
+        <body>
+          ${html}
+          <div id="iframeConsole" style="background:#111;color:#0f0;padding:10px;margin-top:10px;"></div>
+          <script>
+            (() => {
+              const consoleDiv = document.getElementById('iframeConsole');
+              const originalLog = console.log;
+              console.log = (...args) => {
+                const msg = args.join(' ');
+                consoleDiv.innerHTML += msg + '<br>';
+                originalLog(...args);
+              };
+              try {
+                ${js}
+              } catch (e) {
+                console.log('Error:', e.message);
+              }
+            })();
+          <\/script>
+        </body>
+        </html>
+      `;
+      frame.srcdoc = documentContent;
+    }
+  </script>
+</body>
+</html>

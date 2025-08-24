@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #con{
+            height: 100px;
+            width: 100px;
+            border-radius: 100%;
+            background-color: brown;
+            transform: tra;
+        }
+    </style>
+</head>
+<body>
+    <div id="drag">Hold me</div>
+    <div id="con">
+        
+    </div>
+       <input id="search">
+<p id="result"></p>
+<script>
+  const drag = document.getElementById("drag");
+  drag.addEventListener("mousedown", () => drag.textContent = "Holding...");
+  drag.addEventListener("mouseup", () => drag.textContent = "Released");
+  const ball=document.getElementById('con');
+  ball.addEventListener('mousedown',() => ball.style.transform = 'translateX(200px)');
+   ball.addEventListener('mousedown',() => ball.style.transform = 'translateY(200px)'); 
+
+
+  const input = document.getElementById("search");
+  input.addEventListener("input", (e) => {
+    let val=e.target.value.toUpperCase();
+    document.getElementById("result").textContent = val;
+  });
+
+
+</script>
+</body>
+</html>

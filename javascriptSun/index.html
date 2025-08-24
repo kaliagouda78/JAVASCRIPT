@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let arr = [5, 4, 3, 2, 1];
+console.log(arr[4])
+console.log(arr[100]);
+arr[25] = "john"
+console.log(arr)
+console.log(arr.length);
+// array are non primitve data types
+let a1 = [5, 2];
+let a2 = [5, 2];
+console.log(a1 == a2);
+// arrays are mutable
+a1.reverse();
+console.log(a1)
+
+
+
+arr = [10, 11, 12];
+arr.push(9,8,7);
+console.log(arr);//[10,11,12,9,8,7]
+arr.pop();
+console.log(arr); //[10,11,12,9,8]
+arr.unshift(9, 8, 7);
+console.log(arr) //[9,8,7,10,11,12,9,8]
+arr.shift()
+console.log(arr);[8, 7, 10, 11, 12, 9, 8]
+arr.splice(1,2,"prasad","john","shekhar");
+console.log(arr)
+
+arr = [5, 4, 3, 2, 1]
+// dispaly array element in console
+for (let i = 0; i < arr.length; i++){
+    console.log(arr[i])
+}
+// for of
+for (let i of arr){
+    console.log(i)
+}
+// for in
+for (let i in arr) {
+	console.log(arr[i],i)
+}
+
+arr =  [5, 4, 3, 2, 1],sum=0
+arr.forEach(function (ele, ind)
+{
+    sum = sum + ele;
+})
+console.log(sum)
+// let arr = [5, 4, 3, 2, 1];
+// function fun (ele, ind)
+// {
+//     console.log(ele,ind)
+// }
+// for (i = 0; i < arr.length; i++)
+// {
+//     fun(arr[i],i)
+// }
+
+
+
+
+
+// using forEach add only even numbers in given array
+arr = [5, 4, 3, 2, 13], sum = 0;
+arr.forEach(function (ele, ind)
+{
+    if (ele % 2 == 0)
+        sum = sum + ele;
+})
+console.log(sum)
+arr = ["raj","shekhar","vani","prasad"]
+// R   S    V    P
+arr.forEach(function (ele, ind) {
+    console.log(ele.charAt(0).toUpperCase());
+})
+
+arr = [5, 4, 3, 2, 1];
+let x = arr.map(function (ele, ind)
+{
+    return ele*ele
+})
+console.log(x);  //[25,16,9,4,1]
+
+arr = [5, 4, 3, 2, 1]
+ x = arr.map(function (ele, ind) {
+     return ele > 3;
+})
+console.log(x) //[T,T,F,F,F]
+arr = [5, 4, 3, 2, 1]
+ x = arr.filter(function (ele, ind) {
+     return ele > 3;
+})
+console.log(x) //[T,T,F,F,F]
+
+
+arr = [5, 4, 3, 2, 1]
+x = arr.map(function (ele, ind)
+{
+    return ele%2==0
+})
+console.log(x) //f t f t f
+
+arr = [5, 4, 3, 2, 1]
+x = arr.filter((ele, ind)=> ele % 2 ==0)
+console.log(x) 
+
+arr = [5, 5, 3, 3, 1]
+x = arr.some((ele, ind) => ele % 2 == 0)
+console.log(x)  //F
+
+arr = [2,4,6]
+x = arr.every((ele, ind) => ele % 2 == 0)
+console.log(x)  //T
+
+arr = [5, 4, 3, 2, 1]
+x = arr.find((ele, ind) => ele % 2 == 0)
+console.log(x) 
+
+arr = [5, 4, 3, 2, 1];
+arr = [5, 4, 3, 2, 1]
+x = arr.filter((ele, ind)=> ele % 2 ==0)
+console.log(x) 
+x = arr.some((ele, ind) => ele % 2 == 0)
+console.log(x)
+x = arr.every((ele, ind) => ele % 2 == 0)
+console.log(x)
+x = arr.find((ele, ind) => ele % 2 == 0)
+console.log(x)
+arr = [5, 4, 3, 2, 1]
+x = arr.reduce((p, c) => p + c, 0);
+ friends = ["raj","shekhar","john"]
+x = friends.reduce(function (p, c)
+{
+    return p + c.length
+}, 0);
+console.log(x);
+
+let marks = [[10, 20, 30], [5, 4, 95], [6, 7, 8], [95, 85, 85]];
+// print array of students sum of marks
+// totalMarks ---> [60, 104,21,265];
+// Highest score is 265 and lowest score is 21
+x = marks.map((ele, ind) =>
+{
+   return ele.reduce((p,c)=>p+c,0)
+})
+console.log(x)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

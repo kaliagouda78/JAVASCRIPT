@@ -1,0 +1,9 @@
+{}fuc body 
+function can  return the value using keyword 'return' function
+//write a fun which return  praduct of two number
+fun can be passed as a parameter to another function the function which is pass as parameter is called callback function 
+the fuction the recieve another fuction as parameter is called Higher oredr function
+
+
+
+

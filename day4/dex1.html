@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+
+        let  loadProgress = 0;
+		let	maxLoadIncrement = 25;
+       let increment=0;
+       let stop=0;
+       while( stop<=100){
+        increment = Math.floor(Math.random() * maxLoadIncrement) + 5;
+        
+        stop=increment+stop;
+        if(stop<=100){
+         console.log(`Loading...${stop}%`);
+        }
+           
+       }
+       console.log("Loading...100%")
+    </script>
+</body>
+</html>

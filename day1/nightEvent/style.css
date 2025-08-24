@@ -1,0 +1,52 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  padding: 2rem;
+  margin: 0;
+}
+h1 {
+  text-align: center;
+}
+#genre-filters {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+#genre-filters label {
+  margin-right: 1.5rem;
+  font-size: 1.1rem;
+}
+#movies-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.movie-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 1rem;
+  width: 220px;
+  transition: box-shadow 0.2s;
+}
+.movie-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.movie-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.movie-card h2 {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0.3rem;
+}
+.movie-card p {
+  font-size: 0.95rem;
+  color: #444;
+  margin: 0 0 0.3rem 0;
+}
+.movie-card small {
+  color: #666;
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* All the same CSS as above */
+        /* You can copy the entire style section from the index.html */
+        .about-content{
+            margin-top: 12vh;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">Jyoti</a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="gallary.html">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span><a href="index.html">Home</a></span>
+ 
+  
+                    <span> <a href="about.html">About</a></span>
+                    <span><a href="contact.html">Contact</a></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <div class="about-image">
+                <!-- Replace with your sister's image -->
+                <img src="WhatsApp Image 2025-08-09 at 07.31.56_2fa56be5.jpg" alt="About Jyoti">
+            </div>
+            <div class="about-content">
+                <h2>About Jyoti</h2>
+                <p>Jyoti, whose name means "light," truly embodies this meaning through her radiant personality and kind heart. She brings warmth and positivity to every life she touches.</p>
+                <p>With a passion for life and a dedication to her dreams, Jyoti represents the perfect balance of strength and compassion, intelligence and creativity.</p>
+                
+                <div class="about-details">
+                    <div class="detail-item">
+                        <h3>Personality</h3>
+                        <p>Compassionate, intelligent, and full of life. Jyoti's presence illuminates any room she enters with her warm smile and positive energy.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>Passions</h3>
+                        <p>Loves art, music, and literature. Enjoys traveling and exploring new cultures. Finds joy in helping others and making meaningful connections.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>Achievements</h3>
+                        <p>Academic excellence, artistic accomplishments, and numerous personal triumphs that demonstrate her determination and bright spirit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What People Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p>"Jyoti has the most generous heart of anyone I know. She always puts others before herself and finds joy in making people happy."</p>
+                    <h4>- Family Member</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"Her intelligence and creativity constantly amaze me. Jyoti approaches every challenge with grace and determination."</p>
+                    <h4>- Close Friend</h4>
+                </div>
+                <div class="testimonial">
+                    <p>"A truly remarkable person who brightens every day. The world needs more people with Jyoti's kindness and spirit."</p>
+                    <h4>- Mentor</h4>
+                </div>
+                <div class="slider-controls">
+                    <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; 2023 Jyoti. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentIndex = 0;
+        
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => {
+                testimonial.classList.remove('active');
+            });
+            
+            currentIndex = index;
+            if (currentIndex >= testimonials.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = testimonials.length - 1;
+            
+            testimonials[currentIndex].classList.add('active');
+        }
+        
+        prevBtn.addEventListener('click', function() {
+            showTestimonial(currentIndex - 1);
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            showTestimonial(currentIndex + 1);
+        });
+        
+        // Auto slide change every 5 seconds
+        setInterval(function() {
+            showTestimonial(currentIndex + 1);
+        }, 5000);
+        
+        // Animate elements when they come into view
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.detail-item, .testimonial');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
